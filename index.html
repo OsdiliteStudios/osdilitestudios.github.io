@@ -1,48 +1,131 @@
 <!DOCTYPE html>
 <html lang="en">
     <head>
-        <meta charset="utf8">
-        <title>Osdilite Studios</title>
-        <script src="scripts/jquery-3.7.1.min.js"></script>
-        <script src="scripts/script.js"></script>
-        <link rel="stylesheet" type="text/css" a href="styles/sheet.css" id="css">
-        <link rel="icon" type="image/x-icon" href="https://avatars.githubusercontent.com/u/95550007"/>
+        <meta charset="utf-8">
+        <meta name="viewport" content="width=device-width, initial-scale=1">
+        <title data-i18n="pageTitle">Osdilite Studios Website</title>
+        <script src="scripts/jquery-3.7.1.min.js" defer></script>
+        <script src="scripts/scripts.js" defer></script>
+        <script src="scripts/intro-carousel.js" defer></script>
+        <link rel="stylesheet" type="text/css" a href="sheets/sheets.css" id="css">
+        <link rel="icon" type="image/x-icon" href="https://avatars.githubusercontent.com/u/337453752?s=400&u=8628c8edd3805dcdb7b98f936b76dc3ee378d6c0"/>
     </head>
-    <body id="ind-head">
-        <div id="content">
-          <section>
-            <h1>Welcome to the Osdilite Studios Website</h1>
-            <p>We are a Minecraft mod development studio responsible for making the mod Tekora.</p>
-          </section>
-          <section>
-            <h3>Mods</h3>
-            <table>
-              <tr>
-                <th>image placeholder</th>
-                <th>Tekora</th>
-                <th>A technology mod with a focus on simulation and recipe interactions</th>
-              </tr>
-            </table>
-          </section>
-          <section>
-            <h3>Team Members</h3>
-            <table>
-              <td>
-                <th>Image</th>
-                <th>Name & Github</th>
-                <th>Website</th>
-              </td>
-              <tr>
-                <th>Placeholder Image</th>
-                <th>Bowen<br>Github: https://github.com/bowenleng</th>
-                <th><a href="bowenleng.github.io">Website</a></th>
-              </tr>
-            </table>
-          </section>
-            <footer>
-                <figure class="footer-section">
-                </figure>
-            </footer>
-        </div>
+    <body>
+        <nav class="top-navigation" aria-label="Main navigation">
+            <div class="navigation-links">
+                <a href="https://osdilitestudios.github.io/tekora-website/">Tekora</a>
+                <a href="#community.html">Community</a>
+                <form class="navigation-search" action="search.html" method="get" role="search">
+                    <input id="navigation-search-input" name="q" type="search" aria-label="Search the site" placeholder="Search" required>
+                </form>
+            </div>
+            <span class="navigation-divider" aria-hidden="true"></span>
+            <div class="navigation-links navigation-external-links">
+                <a href="#" disabled>CurseForge</a>
+                <a href="#" disabled>Modrinth</a>
+            </div>
+        </nav>
+        <header class="site-header page-header">
+            <div class="page-header-title">
+                <h1 data-i18n="welcome"></h1>
+                <p data-i18n="pageIntro"></p>
+            </div>
+        </header>
+        <main class="tekora-page">
+            <section class="section-scheme2" id="introduction">
+                <div class="intro-layout">
+                    <div class="intro-overview">
+                        <section class="intro-carousel" role="region" aria-roledescription="carousel" aria-label="Tekora project images">
+                            <div class="intro-carousel-frame">
+                                <img id="intro-carousel-image" src="assets/intro-panels/image1.png" alt="Water and dissolved ions displayed in the Tekora interface">
+                                <button id="intro-carousel-previous" class="intro-carousel-button intro-carousel-button-previous" type="button" aria-label="Previous image">&#8592;</button>
+                                <button id="intro-carousel-next" class="intro-carousel-button intro-carousel-button-next" type="button" aria-label="Next image">&#8594;</button>
+                            </div>
+                            <div class="intro-carousel-controls">
+                                <p id="intro-carousel-status" class="intro-carousel-status" data-i18n="slide1"></p>
+                            </div>
+                            <div class="intro-carousel-indicators" role="group" aria-label="Choose an image">
+                                <button class="intro-carousel-indicator" type="button" data-carousel-index="0" aria-label="Show image 1" aria-current="true"></button>
+                            </div>
+                        </section>
+                        <div class="content-panel content-panel-right">
+                            <h1 data-i18n="introTitle">About the Studios</h1>
+                            <p data-i18n="introContent1"></p>
+                            <p data-i18n="introContent2"></p>
+                        </div>
+                    </div>
+                </div>
+            </section>
+            <section class="section-scheme1" id="community">
+                <div class="community-layout">
+                    <div class="community-overview">
+                        <h1 data-i18n="communityTitle">Community</h1>
+                        <p data-i18n="communityContent"></p>
+                        <ul data-i18n-list="communityContentList"></ul>
+                    </div>
+                </div>
+            </section>
+            <section class="section-scheme2" id="support"></section>
+        </main>
+        <footer class="site-footer">
+            <div class="site-footer-content">
+                <nav class="footer-links" aria-label="Footer links">
+                    <a class="footer-button footer-github" href="https://github.com/OsdiliteStudios">
+                        <span data-i18n="githubLabel">GitHub</span>
+                    </a>
+                    <button class="footer-button" id="curseforge-download" type="button" disabled data-i18n="curseforgeDownload">CurseForge download</button>
+                    <button class="footer-button" id="modrinth-download" type="button" disabled data-i18n="modrinthDownload">Modrinth download</button>
+                </nav>
+                <div class="footer-settings">
+                    <div class="footer-language-control">
+                        <label for="language-setting" data-i18n="languageLabel">Language</label>
+                        <select id="language-setting" class="footer-language" aria-label="Language">
+                            <option value="en">English</option>
+                            <option value="es">Español</option>
+                            <option value="fr">Français</option>
+                        </select>
+                    </div>
+                    <button id="theme-toggle" class="footer-button theme-toggle" type="button" aria-label="Switch to dark mode" aria-pressed="false">
+                        Switch to dark mode
+                    </button>
+                </div>
+            </div>
+        </footer>
+        <script type="application/json" id="site-translations">
+            {
+                "en": {
+                    "pageTitle": "Osdilite Studios Website",
+                    "welcome": "Welcome to the Osdilite Studios Website!",
+                    "pageIntro": "Simulating scientific concepts into Minecraft gameplay",
+                    "introTitle": "About the Studios",
+                    "introContent1": "We are a Minecraft modding team focusing on coding simulated scientific concepts into Minecraft and integrating them into gameplay. We focus on creating proper block models, simulating rates and accumulation of rates, and using statistical distributions to enhance some aspects of the simulation while simultaneously working on making the gameplay fun using what we have created.",
+                    "introContent2": "Think of our Minecraft mods as engineering sandboxes that are absurdly complicated, but through the complexity, you get to explore and create things that can enhance much of the gameplay.",
+                    "languageLabel": "Language",
+                    "githubLabel": "GitHub",
+                    "switchToDark": "Switch to dark mode",
+                    "switchToLight": "Switch to light mode",
+                    "communityTitle": "Community",
+                    "communityContent": "We will publish our public discord server in the future at some point where you can: ",
+                    "communityContentList": "Receive updates about the project\nGive feedback or suggestions\nReport bugs (we'll look on both the discord server and GitHub issues)\nSimply just hangout",
+                    "slide1": "Tekora"
+                },
+                "es": {
+                    "pageTitle": "Sitio oficial de Tekora",
+                    "welcome": "¡Bienvenidos al sitio del mod Tekora!",
+                    "pageIntro": "--La página trata sobre todas las cosas de Tekora--",
+                    "introTitle": "Introducción",
+                    "introContent1": "Somos un equipo de Minecraft modding que se centra en la adición de las simulaciones de los conceptos científicos en Minecraft con programación y la integración de ellos en la jugabilidad. Nos centramos en la creación de los modelos adecuado de bloques, la simulación de las tasas y su acumulacion al mismo tiempo trabajando en asegurar que la jugabilidad es divertida usando lo que hemos hecho.",
+                    "introContent2: "Piensa que nuestros Minecraft mods como los entornos de prueba por ingeniero que son ridículamente complicados, pero a través de la complejidad, tiene la oportunidad para explorar y crear las cosas que pueden mejorar mucho de la jugabilidad.",
+                    "languageLabel": "Idioma",
+                    "githubLabel": "GitHub",
+                    "switchToDark": "Cambiar a modo oscuro",
+                    "switchToLight": "Cambiar a modo claro",
+                    "communityTitle": "Comunidad",
+                    "communityContent": "Vamos a publicar nuestro servidor público de discord en el futuro en algún punto en lo que puede",
+                    "communityContentList": "Recibe actualizaciones del proyecto\nDar retroalimentaciones o sugerencias\nNos informe de los fallos (vamos ver ambos el servidor de discord y fallos de GitHub)\nSimplemente pasar el rato con nosotros",
+                    "slide1": "Tekora"
+                }
+            }
+        </script>
     </body>
 </html>

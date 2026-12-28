@@ -1,0 +1,28 @@
+<!DOCTYPE html>
+<html lang="en">
+    <head>
+        <meta charset="utf-8">
+        <meta name="viewport" content="width=device-width, initial-scale=1">
+        <title>Page not found | Osdilite Studios</title>
+        <link rel="stylesheet" type="text/css" href="sheets/sheets.css">
+        <script>
+            (() => {
+                const match = window.location.pathname.match(/^(.*)\/wiki\/([a-z0-9-]+)\/([a-z0-9-]+)\/?$/i);
+                if (!match) return;
+
+                const [, sitePrefix, category, page] = match;
+                const target = new URL(`${sitePrefix}/wiki.html`, window.location.origin);
+                target.searchParams.set("path", `${category}/${page}`);
+                const language = new URLSearchParams(window.location.search).get("lang");
+                if (language) target.searchParams.set("lang", language);
+                window.location.replace(target.href);
+            })();
+        </script>
+    </head>
+    <body>
+        <main>
+            <h1>Page not found</h1>
+            <p>The requested page could not be found.</p>
+        </main>
+    </body>
+</html>
